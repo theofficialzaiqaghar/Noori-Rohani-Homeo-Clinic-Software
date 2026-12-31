@@ -1,13 +1,15 @@
+import { portalStores } from "./portal-stores.js";
 // Both HTTPS entry points use the same encrypted sessions and shared counters.
 export async function productionStores(origin, env = process.env) {
   if (!origin?.startsWith("https://")) throw Error("HTTPS required");
+  if (new URL(origin).origin !== origin) throw Error("Invalid origin");
+  if (env.CLINIC_STORE_KEY && !env.CLINIC_REDIS_URL) return portalStores(env);
   if (
-    new URL(origin).origin !== origin ||
     !env.CLINIC_REDIS_URL?.startsWith("rediss://") ||
     !/^[a-f0-9]{64}$/i.test(env.CLINIC_SESSION_KEY || "")
   )
     throw Error(
-      "HTTPS requires private TLS Redis and a dedicated 32 byte hex key",
+      "HTTPS requires a shared session store and dedicated session key",
     );
   const { createClient } = await import("redis");
   const { RedisStore } = await import("rate-limit-redis");

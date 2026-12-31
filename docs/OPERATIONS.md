@@ -11,13 +11,14 @@ The local preview binds only to loopback. It uses per-process session and rate-l
 | NODE_ENV | production |
 | PORT | private local upstream port above 1023 |
 | APP_ORIGIN | exact HTTPS origin, without a path or trailing slash |
-| CLINIC_REDIS_URL | private rediss:// connection with dedicated ACL, certificate verification and bounded network access |
+| CLINIC_STORE_KEY | 32 random bytes as 64 lowercase hex characters for the PostgreSQL backend, separate from the wrapping key |
+| CLINIC_REDIS_URL | only for the alternative Redis backend, private rediss:// connection with dedicated ACL, certificate verification and bounded network access |
 | CLINIC_SESSION_KEY | 32 random bytes as 64 hexadecimal characters, same key for each worker |
 | SUPABASE_PROJECT_REF, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY | the pinned clinic settings above |
 
-The HTTPS startup path refuses missing shared storage. It uses Redis-backed counters and encrypted server-side token storage. Session handles are random, hashed for lookup and replaced at MFA. The browser receives an HttpOnly, SameSite Strict, clinic-scoped cookie, marked Secure for HTTPS. The MFA challenge lasts up to five minutes with five attempts. Authorized use expires after 15 idle minutes or eight hours. A database session cutoff and the approved factor protect direct authenticated requests separately. The idle timeout is a portal control. Direct Auth service traffic has separate rate limits. Configure limits and monitoring with the provider.
+The HTTPS startup path refuses missing shared storage. The Vercel deployment uses private PostgreSQL counters and encrypted server-side token storage. A standalone deployment can alternatively use TLS Redis. Session handles are random, hashed for lookup and replaced at MFA. The browser receives an HttpOnly, SameSite Strict, clinic-scoped cookie, marked Secure for HTTPS. The MFA challenge lasts up to five minutes with five attempts. Authorized use expires after 15 idle minutes or eight hours. A database session cutoff and the approved factor protect direct authenticated requests separately. The idle timeout is a portal control. Direct Auth service traffic has separate rate limits. Configure limits and monitoring with the provider.
 
-Use a private Redis namespace per environment. Permit only the keys and commands the drivers need, including atomic Lua operations with script loading and expiry. Require encryption, no public listener, and no key eviction that would defeat throttling. Rotate the wrapping key during a coordinated forced sign-out. Revoke affected Auth sessions and advance database cutoffs, retire old clinic session entries, update all workers and require reauthentication. Avoid clearing unrelated keys. Exercise concurrent verification, token refresh, sign-out, store unavailability and credential rotation against the target TLS service first. Treat failed remote sign-out as an incident and check Auth sessions. Remote cleanup in local mode is best effort.
+For Redis deployments, use a private Redis namespace per environment. Permit only the keys and commands the drivers need, including atomic Lua operations with script loading and expiry. Require encryption, no public listener, and no key eviction that would defeat throttling. Rotate the wrapping key during a coordinated forced sign-out. Revoke affected Auth sessions and advance database cutoffs, retire old clinic session entries, update all workers and require reauthentication. Avoid clearing unrelated keys. Exercise concurrent verification, token refresh, sign-out, store unavailability and credential rotation against the target TLS service first. Treat failed remote sign-out as an incident and check Auth sessions. Remote cleanup in local mode is best effort.
 
 ## Hosting recommendation
 
@@ -34,12 +35,12 @@ Configure these variables in the intended Vercel environment before an approved 
 - `APP_ORIGIN=https://noori-rohani-homeo-clinic-software.vercel.app` for the primary software URL. Use the exact corresponding HTTPS hostname in any separate test environment.
 - `SUPABASE_PROJECT_REF=ppnueidqvbpcuqvipcjl` and `SUPABASE_URL=https://ppnueidqvbpcuqvipcjl.supabase.co`
 - `SUPABASE_PUBLISHABLE_KEY` from that project
-- `CLINIC_REDIS_URL` for a dedicated TLS Redis endpoint with the capabilities described above
+- `CLINIC_STORE_KEY` as a separate 64-character lowercase hexadecimal server credential. Configure only its SHA-256 fingerprint in the single `clinic_runtime.credentials` row, hashing the UTF-8 hex string. Leave `CLINIC_REDIS_URL` unset for this backend.
 - `CLINIC_SESSION_KEY` as a stable, random 64-character hexadecimal secret shared by the environment's workers
 
 The Vercel handler accepts a single validated platform client IP from `x-vercel-forwarded-for` and checks the configured Host and request origin. It does not use the standalone server's port. When prerequisites fail the login stays disabled. Keep preview environments isolated from production credentials.
 
-After separate deployment approval, check the redirect, direct navigation and refresh on the dashboard, all CSS, JS, font and image requests, and the status API using `X-Clinic-Request: 1`. Test account login, route protection, branch denials, logout, concurrent workers and rate limits with synthetic accounts and TLS Redis. Local tests use a simulated shared store and do not verify hosted configuration.
+After separate deployment approval, check the redirect, direct navigation and refresh on the dashboard, all CSS, JS, font and image requests, and the status API using `X-Clinic-Request: 1`. Test account login, route protection, branch denials, logout, concurrent workers and rate limits with synthetic accounts. Shared keys must be identical across active workers. The database adapter authenticates server requests with a dedicated header. Keep request headers out of logs. It only accepts encrypted session records, opaque handle hashes and keyed rate-limit identifiers. It rejects expired records and cleans up expired rows in bounded batches on traffic. Exclude ephemeral runtime data during a restore and provision a new fingerprint before accepting traffic. Coordinate key rotation with session invalidation.
 
 ## Backups and restore rehearsal
 
@@ -55,4 +56,4 @@ Follow [the supervised recovery procedure](RECOVERY-AND-SESSIONS.md) for identit
 
 ## Before launch
 
-Run a live TLS Redis test including proxy IP validation and recovery under outages. Test inbox delivery with an approved synthetic address. Validate the clinical print format and all permissions with responsible clinicians. Review export handling, legal retention, independent audit retention, and user identity checks. Load-test realistic volumes. The portal currently loads a role-filtered branch snapshot and paginates in the browser. Large branches will need measured query budgets and server-side pagination. Do not use real patient information until these controls are accepted.
+Exercise the selected store with proxy IP validation and recovery under outages. Test inbox delivery with an approved synthetic address. Validate the clinical print format and all permissions with responsible clinicians. Review export handling, legal retention, independent audit retention, and user identity checks. Load-test realistic volumes. The portal currently loads a role-filtered branch snapshot and paginates in the browser. Large branches will need measured query budgets and server-side pagination. Do not use real patient information until these controls are accepted.

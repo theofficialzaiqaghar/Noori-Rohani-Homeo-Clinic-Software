@@ -56,14 +56,14 @@ async function initialize(origin, env) {
     app.set("trust proxy", 1);
     return {
       app,
-      ready: () => stores.client.isReady,
+      ready: () => !stores.client || stores.client.isReady,
       close: () => {
         app.locals.stop();
-        if (stores.client.isOpen) stores.client.destroy();
+        if (stores.client?.isOpen) stores.client.destroy();
       },
     };
   } catch (error) {
-    if (stores.client.isOpen) stores.client.destroy();
+    if (stores.client?.isOpen) stores.client.destroy();
     throw error;
   }
 }
