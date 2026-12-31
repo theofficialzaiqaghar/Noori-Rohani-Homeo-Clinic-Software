@@ -23,7 +23,23 @@ Use a private Redis namespace per environment. Permit only the keys and commands
 
 Use an independent clinic hostname and isolated Node runtime behind a same-host reverse proxy. This app trusts only loopback proxy addresses for HTTPS. Block direct upstream access and strip incoming forwarded headers. Set Host to the configured clinic host, supply the real client address, require TLS, and preserve /software_login_clinic/ and descendant paths exactly. Forward the API and static assets to the same Express service. Requests outside that base should return 404. Disable caching for authenticated HTML and API responses, prevent sensitive logging, reject large requests at the edge, and retain CSP and no-store headers.
 
-Do not route through the existing public application. A path alone cannot isolate scripts sharing one origin. The supplied launcher is a long-running server. Static hosting alone cannot provide the backend. A serverless host would require its own reviewed adapter, proxy configuration and shared-storage integration tests. No domain, Vercel project, website configuration or deployment was changed.
+Do not route through the existing public application. A path alone cannot isolate scripts sharing one origin. The supplied launcher is a long-running server. Static hosting alone cannot provide the backend. The separate Vercel adapter below requires its own hosted checks.
+
+## Independent Vercel project
+
+Use only the software repository root with the Vite preset. Build with `npm run build`, serve `dist`, and include the Node function at `api/clinic.js`. Uploading the build directory alone omits the function. The root redirects to `/software_login_clinic/`. The clinic configuration maps static files, explicit React pages, and API requests separately.
+
+Configure these variables in the intended Vercel environment before an approved rollout. Keep secrets server-only, out of source control and out of client builds.
+
+- `APP_ORIGIN=https://noori-rohani-homeo-clinic-software.vercel.app` for the primary software URL. Use the exact corresponding HTTPS hostname in any separate test environment.
+- `SUPABASE_PROJECT_REF=ppnueidqvbpcuqvipcjl` and `SUPABASE_URL=https://ppnueidqvbpcuqvipcjl.supabase.co`
+- `SUPABASE_PUBLISHABLE_KEY` from that project
+- `CLINIC_REDIS_URL` for a dedicated TLS Redis endpoint with the capabilities described above
+- `CLINIC_SESSION_KEY` as a stable, random 64-character hexadecimal secret shared by the environment's workers
+
+The Vercel handler accepts a single validated platform client IP from `x-vercel-forwarded-for` and checks the configured Host and request origin. It does not use the standalone server's port. When prerequisites fail the login stays disabled. Keep preview environments isolated from production credentials.
+
+After separate deployment approval, check the redirect, direct navigation and refresh on the dashboard, all CSS, JS, font and image requests, and the status API using `X-Clinic-Request: 1`. Test account login, route protection, branch denials, logout, concurrent workers and rate limits with synthetic accounts and TLS Redis. Local tests use a simulated shared store and do not verify hosted configuration.
 
 ## Backups and restore rehearsal
 
