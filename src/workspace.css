@@ -1,0 +1,825 @@
+.clinic {
+  --line: #dde7e4;
+  --ink: #143f40;
+  --muted: #587173;
+  --paper: #f3f6f4;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100dvh;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.clinic.compact {
+  grid-template-columns: 76px minmax(0, 1fr);
+}
+.clinic h1,
+.clinic h2,
+.clinic h3,
+.clinic p,
+.clinic label {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-wrap: pretty;
+}
+.clinic h1 {
+  font-size: clamp(25px, 2.2vw, 36px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -1.1px;
+}
+.clinic h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+.clinic h3 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+.clinic p,
+.clinic small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.clinic a {
+  color: #12605c;
+  font-weight: 650;
+  text-decoration: none;
+}
+.clinic button,
+.clinic select {
+  min-height: 36px;
+  transition: background 0.16s;
+}
+.clinic button:disabled {
+  opacity: 0.5;
+}
+.clinic .rail {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  padding: 24px 14px;
+  background: linear-gradient(160deg, #103e3d, #0b3637 63%, #092f30);
+  color: #d1e1da;
+  overflow: auto;
+}
+.crest,
+.rail nav a,
+.rail > button,
+.top,
+.heading,
+.tools,
+.quick,
+.pages,
+.actions,
+.letter,
+.bottom,
+.sheet header,
+.banner,
+.combine,
+.find,
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.crest {
+  font:
+    600 23px "Cormorant Garamond",
+    serif;
+  letter-spacing: -0.7px;
+  color: #fff5da;
+  margin: 2px 0 12px 4px;
+  line-height: 1.1;
+}
+.crest img {
+  width: 44px;
+  object-fit: contain;
+  height: 44px;
+}
+.clinic .crest small {
+  display: block;
+  font:
+    600 9px "Plus Jakarta Sans Variable",
+    sans-serif;
+  color: #dec591;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+.rail nav {
+  display: grid;
+  gap: 4px;
+}
+.rail nav a,
+.rail > button {
+  color: #d5e5df;
+  font-size: 13px;
+  font-weight: 550;
+  padding: 11px 13px;
+  border-radius: 10px;
+  justify-content: flex-start;
+}
+.rail > button {
+  margin-top: auto;
+}
+.rail nav a:hover,
+.rail > button:hover {
+  background: #ffffff10;
+  color: #fff;
+}
+.rail nav a[aria-current] {
+  background: #255958;
+  color: #fff;
+  box-shadow: inset 3px 0 #ddb870;
+}
+.rail nav a[aria-current] svg {
+  color: #ffda91;
+}
+.clinic .top {
+  background: white;
+  min-height: 72px;
+  border-bottom: 1px solid var(--line);
+  padding: 12px clamp(16px, 3vw, 48px);
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+}
+.clinic .crumb {
+  color: var(--muted);
+  font-size: 13px;
+}
+.top select {
+  margin-left: auto;
+  max-width: 230px;
+}
+.top button {
+  min-width: 34px;
+}
+.top .avatar {
+  background: #f8ecd2;
+  border: 1px solid #e0c997;
+  color: #6d501d;
+  border-radius: 50%;
+  width: 36px;
+  font-size: 14px;
+  font-weight: bold;
+}
+.top .popover {
+  position: absolute;
+  right: 14px;
+  top: 65px;
+  z-index: 4;
+  width: min(335px, 94%);
+  max-height: 68dvh;
+  overflow: auto;
+  box-shadow: 0 18px 50px #123e3b28;
+  overflow-wrap: anywhere;
+}
+.pad,
+.desk,
+.paper,
+.record {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+}
+.desk {
+  max-width: 1660px;
+  margin: auto;
+  padding: clamp(14px, 2.5vw, 42px);
+  gap: 22px;
+}
+.desk > * {
+  min-width: 0;
+}
+.desk > button,
+.desk > a {
+  align-self: flex-start;
+}
+.heading,
+.banner,
+.sheet header {
+  justify-content: space-between;
+}
+.heading small {
+  display: block;
+  margin-bottom: 5px;
+}
+.clinic .solid,
+.clinic .soft {
+  font-size: 13px;
+  font-weight: 650;
+  min-height: 40px;
+  border-radius: 10px;
+  padding: 9px 14px;
+  gap: 7px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: #16504e;
+}
+.clinic .solid {
+  background: #106059;
+  color: white;
+  border-color: #106059;
+}
+.clinic .solid:hover {
+  background: #083f3d;
+}
+.clinic .soft:hover,
+.pages button:hover {
+  background: #eaf3ef;
+}
+.banner {
+  padding: 26px 30px;
+  background:
+    radial-gradient(circle at 95% 140%, #448271, transparent 44%),
+    linear-gradient(110deg, #103e3d, #165b56);
+  border-radius: 18px;
+  color: #fff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex-wrap: wrap;
+}
+.banner:after {
+  position: absolute;
+  content: "";
+  right: -80px;
+  top: -180px;
+  width: 440px;
+  height: 440px;
+  z-index: -1;
+  background: repeating-radial-gradient(
+    ellipse at center,
+    transparent 0 14px,
+    #e8c98328 15px 16px,
+    transparent 17px 28px
+  );
+  border-radius: 50%;
+  transform: skew(-28deg);
+}
+.banner small {
+  color: #ebca89;
+  font-weight: 650;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+.banner h2 {
+  font:
+    600 clamp(29px, 3vw, 44px) "Cormorant Garamond",
+    serif;
+  margin: 4px 0;
+}
+.banner p {
+  color: #d7e8de;
+}
+.clinic .metrics,
+.twos,
+.fields,
+.paper dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.clinic .metrics {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+.metric,
+.panel {
+  min-width: 0;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 3px 8px #1d3a3604;
+  overflow: hidden;
+}
+.pad {
+  padding: 22px;
+}
+.metric {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.metric svg {
+  background: #e7f4ed;
+  color: #17615a;
+  border-radius: 12px;
+  padding: 9px;
+  width: 40px;
+  height: 40px;
+}
+.metric:nth-child(3n + 2) svg {
+  background: #fcf3e3;
+  color: #8e6420;
+}
+.metric span {
+  font-size: 13px;
+  color: #4f6866;
+  font-weight: 550;
+}
+.metric strong {
+  grid-column: 1/-1;
+  font-size: 26px;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+.quick,
+.tools,
+.actions {
+  flex-wrap: wrap;
+}
+.tools {
+  padding: 17px 20px;
+}
+.tools h3 {
+  margin-right: auto;
+}
+.clinic input,
+.clinic textarea,
+.clinic select {
+  display: block;
+  width: auto;
+  height: auto;
+  min-height: 40px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: #153f3f;
+  border: 1px solid #ccdcd7;
+  background: white;
+  border-radius: 9px;
+}
+.clinic input[type="checkbox"] {
+  appearance: auto;
+  width: 17px;
+  min-height: 17px;
+  accent-color: #b39755;
+}
+.clinic label {
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.clinic label.combine {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.clinic .find {
+  position: relative;
+}
+.find svg {
+  position: absolute;
+  left: 11px;
+  color: #658180;
+}
+.clinic .find input {
+  padding-left: 32px;
+  width: 192px;
+}
+.clinic .scroll {
+  overflow: auto;
+}
+.clinic table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+.clinic td,
+.clinic th {
+  padding: 13px 18px;
+  vertical-align: middle;
+  border-top: 1px solid #e7edeb;
+  white-space: nowrap;
+}
+.clinic td {
+  max-width: 320px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 100px;
+}
+.clinic th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  background: #f4f8f6;
+  color: #496663;
+}
+.clinic tr:hover td {
+  background: #fbfcfa;
+}
+.actions {
+  gap: 8px;
+  min-width: 112px;
+}
+.clinic .actions button {
+  color: #095e59;
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 28px;
+}
+.actions button:hover {
+  text-decoration: underline;
+}
+.pill {
+  display: inline-flex;
+  padding: 4px 9px;
+  border-radius: 16px;
+  background: #e6f4ee;
+  color: #246246;
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.pill.Low {
+  background: #fff1d6;
+  color: #785312;
+}
+.pill.Expired {
+  background: #ffeae6;
+  color: #96372b;
+}
+.empty {
+  min-height: 142px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.pages,
+.bottom {
+  justify-content: flex-end;
+  padding: 9px 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+.pages button {
+  width: 34px;
+}
+.pages svg {
+  width: 17px;
+}
+.clinic .sheet {
+  border: 0;
+  border-radius: 18px;
+  background: white;
+  color: var(--ink);
+  width: min(820px, 96vw);
+  max-width: 96vw;
+  max-height: 92dvh;
+  padding: 0;
+  overflow: auto;
+  margin: auto;
+}
+.sheet header {
+  padding: 17px 24px;
+  border-bottom: 1px solid var(--line);
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.sheet header h2:first-letter,
+.toast:first-letter {
+  text-transform: uppercase;
+}
+.record,
+.paper {
+  padding: 24px;
+}
+.fields .wide {
+  grid-column: 1/-1;
+}
+.fields input,
+.fields select,
+.fields textarea {
+  width: 100%;
+  font-weight: 450;
+}
+.fields input:disabled,
+.fields select:disabled {
+  background: #f3f6f5;
+}
+.fields textarea {
+  resize: vertical;
+}
+.record fieldset {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  min-width: 0;
+}
+.record legend {
+  padding: 0 8px;
+  font-weight: 650;
+}
+.bottom {
+  padding: 17px 0 0;
+  font-size: 14px;
+}
+.clinic [role="alert"],
+.clinic .hint,
+.toast {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #fbece9;
+  color: #8d3623;
+}
+.clinic .hint,
+.toast {
+  background: #e0f1eb;
+  color: #084946;
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 6;
+  box-shadow: 0 6px 20px #143f401a;
+}
+.letter {
+  padding-bottom: 14px;
+  border-bottom: 2px solid #c8a360;
+}
+.letter button {
+  margin-left: auto;
+}
+.paper dl {
+  margin: 0;
+}
+.paper dd,
+.paper p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.paper dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.paper dd {
+  margin: 4px 0 0;
+}
+.rx {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 15px;
+}
+.paper .signature {
+  margin: 62px 0 0 auto;
+  border-top: 1px solid;
+  width: 180px;
+  padding-top: 5px;
+}
+.receipt {
+  width: 100%;
+  object-fit: contain;
+}
+.bars > div {
+  display: grid;
+  grid-template-columns: 90px 1fr minmax(74px, auto);
+  gap: 10px;
+  align-items: center;
+}
+.bars meter {
+  width: 100%;
+  height: 20px;
+  accent-color: #176057;
+}
+.bars b {
+  font-size: 12px;
+  text-align: right;
+}
+.clinic .mobile {
+  display: none;
+}
+@media (min-width: 981px) {
+  .compact .rail span,
+  .compact .crest div {
+    display: none;
+  }
+  .compact .rail {
+    padding-inline: 12px;
+  }
+  .compact .crest {
+    margin-left: 3px;
+  }
+}
+@media (max-width: 1100px) {
+  .twos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 980px) {
+  .clinic,
+  .clinic.compact {
+    display: block;
+  }
+  .clinic .rail {
+    display: none;
+  }
+  .clinic .mobile {
+    display: flex;
+  }
+  .clinic .desktop {
+    display: none;
+  }
+  .drawer .rail {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 10;
+    width: 244px;
+    display: flex;
+  }
+  .shade {
+    position: fixed;
+    inset: 0;
+    background: #05292a77;
+    z-index: 9;
+  }
+}
+@media (max-width: 700px) {
+  .crumb {
+    display: none;
+  }
+  .clinic .top {
+    gap: 9px;
+    padding: 9px 12px;
+    min-height: 62px;
+  }
+  .top select {
+    max-width: 50vw;
+  }
+  .desk {
+    gap: 14px;
+  }
+  .fields,
+  .paper dl {
+    grid-template-columns: 1fr;
+  }
+  .record,
+  .paper,
+  .pad,
+  .tools,
+  .sheet header {
+    padding: 14px;
+  }
+  .clinic .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .metric {
+    padding: 13px;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .metric strong {
+    font-size: 20px;
+  }
+  .banner {
+    padding: 18px;
+  }
+  .heading .soft {
+    font-size: 0;
+    gap: 0;
+  }
+  .letter {
+    flex-wrap: wrap;
+  }
+  .clinic td {
+    padding: 12px;
+  }
+}
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body,
+  .clinic,
+  .clinic .stage,
+  .clinic .desk {
+    display: block;
+    background: white !important;
+  }
+  .clinic .rail,
+  .clinic button,
+  .clinic .top,
+  .clinic .quick,
+  .clinic .find,
+  .pages,
+  .toast,
+  .sheet header,
+  .clinic a,
+  .clinic select,
+  .clinic .actions,
+  .shade {
+    display: none !important;
+  }
+  body:has(dialog[open]) .desk > *:not(dialog) {
+    display: none !important;
+  }
+  .clinic .sheet[open],
+  .clinic .paper,
+  .clinic .scroll,
+  .clinic .panel {
+    position: static;
+    display: block;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+    max-height: none;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    padding: 0;
+  }
+  .clinic dialog::backdrop {
+    background: white;
+  }
+  .paper > * {
+    margin-bottom: 14px !important;
+  }
+  .clinic table {
+    font-size: 10px;
+  }
+  .clinic td,
+  .clinic th {
+    min-width: auto;
+    white-space: normal;
+    padding: 5px;
+  }
+  .clinic tr,
+  .rx,
+  .paper dl div {
+    break-inside: avoid;
+  }
+}
+@media (min-width: 701px) {
+  .clinic .metric {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 5px 14px;
+  }
+  .metric svg {
+    grid-row: 1/3;
+    width: 44px;
+    height: 44px;
+  }
+  .metric strong {
+    grid-column: 2/3;
+    font-size: clamp(20px, 1.7vw, 28px);
+    line-height: 1.28;
+  }
+}
+@media (max-width: 880px) {
+  .clinic .metric {
+    padding: 14px;
+  }
+}
+.clinic td:first-child {
+  min-width: 130px;
+}
+.clinic .record label:has(input[type="file"]) {
+  overflow-wrap: anywhere;
+}
+.clinic .desktop:focus-visible,
+.clinic .top button:focus-visible {
+  outline-offset: 0;
+}
+@media print {
+  body:has(dialog[open]) .clinic .desk {
+    padding: 0;
+  }
+  .clinic .paper .letter {
+    display: flex;
+  }
+  .clinic .paper .signature {
+    margin-top: 65px !important;
+  }
+  .clinic .paper p {
+    color: #143f40;
+  }
+  .clinic td:first-child {
+    min-width: 0;
+  }
+}
